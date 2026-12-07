@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREON — Creative Digital Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0b10;
+  --surface:#14141c;
+  --surface2:#1c1b25;
+  --text:#f7f5fa;
+  --muted:#a09eac;
+  --line:#292832;
+  --purple:#a78bfa;
+  --orange:#ff8b5e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1180px,90%);margin:auto}
+
+/* NAVBAR */
+header{
+  position:sticky;top:0;z-index:100;
+  background:#0b0b10eF;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{
+  height:82px;display:flex;
+  align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:26px;font-weight:800;letter-spacing:-1.5px;
+}
+.logo span{color:var(--purple)}
+.logo small{
+  display:block;font-size:8px;letter-spacing:4px;
+  color:var(--muted);font-family:'DM Sans';
+}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{
+  color:#c3c0cd;font-size:12px;font-weight:600;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--purple)}
+.nav-cta{
+  background:var(--text);color:#111;
+  border:0;padding:13px 20px;
+  border-radius:30px;font-size:11px;font-weight:800;
+  transition:.3s;
+}
+.nav-cta:hover{background:var(--purple);transform:translateY(-3px)}
+.menu-btn{
+  display:none;background:none;border:0;
+  color:white;font-size:27px;
+}
+
+/* HERO */
+.hero{
+  min-height:690px;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,#7650ca33,transparent 70%);
+  top:-150px;right:-150px;pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid #ffffff24;border-radius:30px;
+  padding:9px 15px;color:#c7b6f8;
+  font-size:10px;letter-spacing:2px;font-weight:700;
+  margin-bottom:32px;
+}
+.eyebrow i{
+  width:7px;height:7px;border-radius:50%;
+  background:#a78bfa;box-shadow:0 0 12px #a78bfa;
+}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(48px,8vw,100px);
+  letter-spacing:-6px;line-height:.99;
+  font-weight:700;
+}
+.gradient-text{
+  background:linear-gradient(100deg,#a78bfa,#ff9c70);
+  -webkit-background-clip:text;
+  background-clip:text;color:transparent;
+}
+.hero-description{
+  color:var(--muted);font-size:15px;
+  line-height:1.9;max-width:520px;
+  margin:30px 0;
+}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary,.btn-secondary{
+  padding:16px 24px;border-radius:30px;
+  font-size:12px;font-weight:800;
+  transition:.3s;
+}
+.btn-primary{
+  background:linear-gradient(110deg,#a78bfa,#8b69dc);
+  color:#100d19;border:0;
+}
+.btn-secondary{
+  border:1px solid #ffffff35;background:transparent;color:white;
+}
+.btn-primary:hover,.btn-secondary:hover{transform:translateY(-4px)}
+.hero-note{
+  position:absolute;right:3%;bottom:55px;
+  color:#888493;font-size:10px;letter-spacing:2px;
+  writing-mode:vertical-rl;
+}
+
+/* MARQUEE */
+.marquee{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;padding:20px 0;
+  background:var(--surface);
+}
+.marquee-track{
+  display:flex;width:max-content;
+  animation:marquee 27s linear infinite;
+}
+.marquee-track span{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:17px;font-weight:700;
+  letter-spacing:2px;color:#8c8898;
+  padding:0 35px;
+}
+.marquee-track b{color:var(--purple);margin-left:35px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* SECTION COMMON */
+section{padding:110px 0}
+.section-top{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:25px;margin-bottom:48px;
+}
+.label{
+  color:var(--purple);font-size:10px;
+  font-weight:800;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:15px;
+}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(35px,5vw,58px);
+  letter-spacing:-2.5px;line-height:1.1;
+}
+.section-desc{
+  color:var(--muted);font-size:13px;
+  line-height:1.8;max-width:350px;
+}
+
+/* SERVICES */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.service-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:34px 27px;min-height:250px;
+  transition:.4s;position:relative;overflow:hidden;
+}
+.service-card:hover{
+  background:var(--surface2);
+  border-color:#a78bfa77;transform:translateY(-7px);
+}
+.service-number{font-size:11px;color:#777382}
+.service-icon{font-size:30px;margin:28px 0 17px}
+.service-card h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:21px;margin-bottom:12px;
+}
+.service-card p{
+  font-size:12px;line-height:1.8;color:var(--muted);
+}
+.service-arrow{
+  position:absolute;right:25px;top:25px;
+  font-size:20px;color:var(--purple);
+}
+
+/* WORK */
+.work-section{background:#101018}
+.work-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:25px;
+}
+.project{cursor:pointer}
+.project-image{
+  height:340px;overflow:hidden;
+  position:relative;background:var(--surface);
+}
+.project-image img{
+  height:100%;transition:transform .7s;
+}
+.project:hover .project-image img{transform:scale(1.07)}
+.project-image:after{
+  content:"VIEW PROJECT ↗";
+  position:absolute;bottom:20px;right:20px;
+  background:white;color:#111;
+  border-radius:30px;padding:12px 17px;
+  font-size:10px;font-weight:800;
+  opacity:0;transform:translateY(10px);transition:.3s;
+}
+.project:hover .project-image:after{opacity:1;transform:translateY(0)}
+.project-info{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:18px 0;
+}
+.project-info h3{
+  font-family:'Space Grotesk',sans-serif;font-size:20px;
+}
+.project-info p{font-size:10px;color:var(--muted);margin-top:6px}
+.project-info span{color:var(--purple);font-size:18px}
+
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:70px;align-items:center;
+}
+.about-visual{
+  min-height:430px;position:relative;
+  background:linear-gradient(135deg,#30224c,#15151e 55%,#4b2d28);
+  display:grid;place-items:center;overflow:hidden;
+}
+.about-visual:before{
+  content:"";position:absolute;width:300px;height:300px;
+  border:1px solid #ffffff40;border-radius:50%;
+}
+.about-visual:after{
+  content:"";position:absolute;width:200px;height:200px;
+  border:1px solid #ffffff40;border-radius:50%;
+}
+.about-symbol{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:145px;font-weight:800;
+  background:linear-gradient(120deg,#fff,#a78bfa,#ff9c70);
+  color:transparent;background-clip:text;
+  -webkit-background-clip:text;
+}
+.about-content p{
+  color:var(--muted);font-size:13px;
+  line-height:2;margin:23px 0;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:32px;
+}
+.stat strong{
+  display:block;font-family:'Space Grotesk';
+  font-size:32px;color:var(--purple);
+}
+.stat span{font-size:10px;color:var(--muted)}
+
+/* PROCESS */
+.process-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);
+}
+.process-card{
+  padding:30px 22px;border-right:1px solid var(--line);
+}
+.process-card:last-child{border:0}
+.process-card span{font-size:11px;color:var(--purple)}
+.process-card h3{
+  font-family:'Space Grotesk';font-size:19px;margin:27px 0 12px;
+}
+.process-card p{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* TESTIMONIAL */
+.testimonial{
+  background:linear-gradient(120deg,#211936,#15151d);
+  padding:55px;border:1px solid #3a304e;
+  text-align:center;
+}
+.quote-mark{
+  font-family:'Space Grotesk';font-size:65px;
+  color:var(--purple);line-height:1;
+}
+.testimonial blockquote{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(21px,3vw,33px);
+  line-height:1.5;max-width:800px;margin:15px auto 30px;
+}
+.client-name{font-size:12px;font-weight:800}
+.client-role{font-size:10px;color:var(--muted);margin-top:5px}
+
+/* FAQ */
+.faq-layout{
+  display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;
+}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{
+  width:100%;background:none;border:0;color:var(--text);
+  text-align:left;padding:23px 0;
+  display:flex;justify-content:space-between;
+  align-items:center;font-weight:700;font-size:14px;
+}
+.faq-question span{color:var(--purple);font-size:22px}
+.faq-answer{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease;
+}
+.faq-answer p{
+  color:var(--muted);font-size:12px;
+  line-height:1.9;padding-bottom:22px;
+}
+.faq-item.open .faq-answer{max-height:180px}
+
+/* CONTACT */
+.contact-section{
+  background:linear-gradient(130deg,#261b3e,#14131c);
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+}
+.contact-copy h2{
+  font-family:'Space Grotesk';
+  font-size:clamp(40px,6vw,68px);
+  letter-spacing:-3px;line-height:1.05;
+}
+.contact-copy p{
+  color:#b6afc6;font-size:13px;
+  line-height:1.9;margin-top:22px;max-width:400px;
+}
+.contact-form{
+  background:#111019;padding:32px;
+  border:1px solid #ffffff1c;
+}
+.contact-form input,.contact-form textarea{
+  display:block;width:100%;padding:15px;
+  background:#1d1b27;border:1px solid #393542;
+  color:white;margin-bottom:14px;outline:none;
+  font-size:12px;resize:vertical;
+}
+.contact-form input:focus,.contact-form textarea:focus{
+  border-color:var(--purple);
+}
+.contact-form button{
+  width:100%;padding:16px;
+  border:0;background:var(--purple);
+  color:#15101f;font-weight:800;font-size:11px;
+}
+
+/* FOOTER */
+footer{padding:55px 0 22px}
+.footer-top{
+  display:flex;justify-content:space-between;
+  gap:30px;align-items:center;padding-bottom:35px;
+}
+.footer-top h2{
+  font-family:'Space Grotesk';font-size:34px;
+}
+.footer-links{display:flex;gap:23px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:var(--muted)}
+.footer-links a:hover{color:var(--purple)}
+.footer-bottom{
+  border-top:1px solid var(--line);
+  padding-top:20px;display:flex;
+  justify-content:space-between;gap:15px;
+  flex-wrap:wrap;color:#777382;font-size:10px;
+}
+
+/* ANIMATION */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s,transform .8s;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.toast{
+  position:fixed;right:22px;bottom:22px;
+  background:#a78bfa;color:#15101f;
+  padding:15px 22px;font-size:12px;
+  font-weight:800;border-radius:5px;
+  transform:translateY(100px);opacity:0;
+  transition:.3s;z-index:200;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .nav-links{
+    display:none;position:absolute;top:82px;left:0;
+    width:100%;padding:25px 5%;
+    background:#12121a;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:22px;
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .about-grid,.faq-layout,.contact-grid{grid-template-columns:1fr}
+  .about-grid{gap:35px}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .process-card:nth-child(2){border-right:0}
+  .process-card:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:600px){
+  section{padding:75px 0}
+  .hero{min-height:620px}
+  .hero h1{letter-spacing:-3px}
+  .hero-note{display:none}
+  .section-top{align-items:flex-start;flex-direction:column}
+  .services-grid,.work-grid{grid-template-columns:1fr}
+  .project-image{height:260px}
+  .about-visual{min-height:300px}
+  .about-symbol{font-size:110px}
+  .stats{gap:8px}
+  .stat strong{font-size:25px}
+  .process-grid{grid-template-columns:1fr}
+  .process-card{border-right:0;border-bottom:1px solid var(--line)!important}
+  .process-card:last-child{border-bottom:0!important}
+  .testimonial{padding:35px 20px}
+  .contact-form{padding:20px}
+  .footer-top{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">AUREON<span>.</span><small>CREATIVE DIGITAL STUDIO</small></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">LET'S TALK ↗</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow"><i></i> INDEPENDENT CREATIVE AGENCY</div>
+
+      <h1>
+        We create<br>
+        <span class="gradient-text">digital impact.</span>
+      </h1>
+
+      <p class="hero-description">
+        We build powerful brands, unforgettable digital experiences
+        and innovative strategies that help ambitious businesses
+        stand out in a competitive world.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#work" class="btn-primary">EXPLORE OUR WORK ↗</a>
+        <a href="#contact" class="btn-secondary">START A PROJECT</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-note">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>BRANDING <b>✳</b></span>
+    <span>WEB DESIGN <b>✳</b></span>
+    <span>DEVELOPMENT <b>✳</b></span>
+    <span>DIGITAL STRATEGY <b>✳</b></span>
+    <span>CREATIVE CONTENT <b>✳</b></span>
+    <span>BRANDING <b>✳</b></span>
+    <span>WEB DESIGN <b>✳</b></span>
+    <span>DEVELOPMENT <b>✳</b></span>
+    <span>DIGITAL STRATEGY <b>✳</b></span>
+    <span>CREATIVE CONTENT <b>✳</b></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="label">WHAT WE DO</div>
+        <h2 class="section-title">Ideas into<br>extraordinary work.</h2>
+      </div>
+      <p class="section-desc">
+        From the first idea to the final experience,
+        we bring strategy, creativity and technology together.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <span class="service-number">01 / STRATEGY</span>
+        <span class="service-arrow">↗</span>
+        <div class="service-icon">✳</div>
+        <h3>Brand Identity</h3>
+        <p>Distinctive brand systems, visual identities and creative direction.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">02 / DIGITAL</span>
+        <span class="service-arrow">↗</span>
+        <div class="service-icon">◈</div>
+        <h3>Web Design</h3>
+        <p>Beautiful, intuitive and conversion-focused digital experiences.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">03 / TECHNOLOGY</span>
+        <span class="service-arrow">↗</span>
+        <div class="service-icon">⌘</div>
+        <h3>Development</h3>
+        <p>Modern, responsive websites and digital products built for growth.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">04 / GROWTH</span>
+        <span class="service-arrow">↗</span>
+        <div class="service-icon">↗</div>
+        <h3>Digital Marketing</h3>
+        <p>Creative campaigns that connect brands with the right audience.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">05 / CONTENT</span>
+        <span class="service-arrow">↗</span>
+        <div class="service-icon">▣</div>
+        <h3>Creative Production</h3>
+        <p>Engaging photography, videos and content for modern brands.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">06 / EXPERIENCE</span>
+        <span class="service-arrow">↗</span>
+        <div class="service-icon">◎</div>
+        <h3>UI / UX Design</h3>
+        <p>User-centered interfaces that make every interaction meaningful.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="work-section" id="work">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="label">SELECTED PROJECTS</div>
+        <h2 class="section-title">Work that speaks.</h2>
+      </div>
+      <p class="section-desc">
+        A selection of creative concepts showcasing
+        our approach to design and digital storytelling.
+      </p>
+    </div>
+
+    <div class="work-grid">
+      <article class="project reveal">
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" alt="Fashion branding project">
+        </div>
+        <div class="project-info">
+          <div><h3>VANTA / Fashion</h3><p>BRANDING · ART DIRECTION</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Office project">
+        </div>
+        <div class="project-info">
+          <div><h3>MONO / Workspace</h3><p>WEB DESIGN · STRATEGY</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=85" alt="Creative design">
+        </div>
+        <div class="project-info">
+          <div><h3>ORBIT / Creative</h3><p>DIGITAL · IDENTITY</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=85" alt="Technology project">
+        </div>
+        <div class="project-info">
+          <div><h3>NEXUS / Technology</h3><p>DEVELOPMENT · UI / UX</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="about-symbol">A.</div>
+    </div>
+
+    <div class="about-content reveal">
+      <div class="label">ABOUT AUREON</div>
+      <h2 class="section-title">Creativity with<br>a clear purpose.</h2>
+      <p>
+        We are an independent creative studio working at the
+        intersection of design, technology and strategy.
+        We believe great digital experiences should not only
+        look beautiful — they should create real value.
+      </p>
+      <p>
+        Our approach combines fresh ideas, thoughtful design
+        and reliable execution to help brands move forward.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><strong>50+</strong><span>Projects</span></div>
+        <div class="stat"><strong>25+</strong><span>Happy Clients</span></div>
+        <div class="stat"><strong>06</strong><span>Services</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background:#101018">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="label">HOW WE WORK</div>
+        <h2 class="section-title">A better way<br>to build.</h2>
+      </div>
+      <p class="section-desc">
+        A clear and collaborative process turns
+        ambitious ideas into meaningful outcomes.
+      </p>
+    </div>
+
+    <div class="process-grid reveal">
+      <div class="process-card">
+        <span>01 — DISCOVER</span>
+        <h3>Understand</h3>
+        <p>We learn about your goals, audience and business challenges.</p>
+      </div>
+      <div class="process-card">
+        <span>02 — STRATEGY</span>
+        <h3>Plan</h3>
+        <p>We create a focused creative direction and project roadmap.</p>
+      </div>
+      <div class="process-card">
+        <span>03 — CREATE</span>
+        <h3>Build</h3>
+        <p>Our team designs, develops and refines your digital experience.</p>
+      </div>
+      <div class="process-card">
+        <span>04 — LAUNCH</span>
+        <h3>Grow</h3>
+        <p>We deliver the final work and help you move to the next stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <div class="container">
+    <div class="testimonial reveal">
+      <div class="quote-mark">“</div>
+      <blockquote>
+        Great design is not just about how something looks.
+        It is about how it makes people think, feel and act.
+      </blockquote>
+      <div class="client-name">AUREON CREATIVE TEAM</div>
+      <div class="client-role">OUR DESIGN PHILOSOPHY</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container faq-layout">
+    <div class="reveal">
+      <div class="label">GOT QUESTIONS?</div>
+      <h2 class="section-title">Frequently<br>asked questions.</h2>
+      <p class="section-desc" style="margin-top:20px">
+        Some useful information about working with our creative studio.
+      </p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question">What services do you offer?<span>+</span></button>
+        <div class="faq-answer"><p>We offer branding, website design, development, UI/UX, digital marketing and creative production.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How long does a project take?<span>+</span></button>
+        <div class="faq-answer"><p>Project timelines depend on the scope, features and requirements. We discuss a timeline before starting.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I request a custom package?<span>+</span></button>
+        <div class="faq-answer"><p>Yes. Every business is different, so we can discuss a solution based on your specific goals.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How do I start a project?<span>+</span></button>
+        <div class="faq-answer"><p>Simply fill out the contact form below with your project details. Our team can then discuss the next steps.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy reveal">
+      <div class="label">HAVE A PROJECT IN MIND?</div>
+      <h2>Let's make<br><span class="gradient-text">something great.</span></h2>
+      <p>
+        Have an idea, a business challenge or a project
+        you want to discuss? Tell us about it.
+        Let's create something meaningful together.
+      </p>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+      <input type="text" placeholder="Your full name" required>
+      <input type="email" placeholder="Your email address" required>
+      <input type="text" placeholder="Company / Brand name">
+      <textarea rows="5" placeholder="Tell us about your project..." required></textarea>
+      <button type="submit">SEND PROJECT ENQUIRY ↗</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#home" class="logo">AUREON<span>.</span><small>CREATIVE DIGITAL STUDIO</small></a>
+        <h2 style="margin-top:22px">Make it matter.</h2>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#work">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 AUREON STUDIO. ALL RIGHTS RESERVED.</span>
+      <span>DESIGNED WITH CREATIVITY ✳</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Thank you!</div>
+
+<script>
+// MOBILE NAVIGATION
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+  menuBtn.textContent=navLinks.classList.contains("open")?"×":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+    menuBtn.textContent="☰";
+  });
+});
+
+// FAQ ACCORDION
+document.querySelectorAll(".faq-question").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const item=button.parentElement;
+    const isOpen=item.classList.contains("open");
+
+    document.querySelectorAll(".faq-item").forEach(faq=>{
+      faq.classList.remove("open");
+      faq.querySelector("span").textContent="+";
+    });
+
+    if(!isOpen){
+      item.classList.add("open");
+      button.querySelector("span").textContent="−";
+    }
+  });
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// CONTACT FORM DEMO
+const contactForm=document.getElementById("contactForm");
+const toast=document.getElementById("toast");
+
+contactForm.addEventListener("submit",event=>{
+  event.preventDefault();
+
+  toast.textContent="Thank you! Your demo enquiry has been submitted.";
+  toast.classList.add("show");
+
+  contactForm.reset();
+
+  setTimeout(()=>{
+    toast.classList.remove("show");
+  },3500);
+});
+
+// PROJECT CLICK
+document.querySelectorAll(".project").forEach(project=>{
+  project.addEventListener("click",()=>{
+    toast.textContent="Portfolio preview — add your real project details here.";
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"),3000);
+  });
+});
+</script>
+
+</body>
+</html>
